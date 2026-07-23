@@ -1,0 +1,7 @@
+# Common dependencies
+-r common.txt
+
+# CUDA-only dependencies
+flashinfer-python==0.6.6
+flashinfer-cubin==0.6.6
+cuda-python==13.0.3

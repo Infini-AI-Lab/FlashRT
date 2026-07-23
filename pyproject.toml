@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flashrt"
+version = "0.1.0"
+description = "Agent-optimized serving for interactive real-time multimodal applications"
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements/common.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["flashrt", "flashrt.*"]
+
+[tool.setuptools.package-data]
+flashrt = ["**/*.yaml", "**/*.html", "**/*.md"]

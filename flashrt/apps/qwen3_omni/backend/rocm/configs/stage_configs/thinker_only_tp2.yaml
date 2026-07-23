@@ -1,0 +1,34 @@
+# VENDORED from flashrt/configs/qwen3_omni/thinker_only.yaml: tensor_parallel_size=2,
+# runtime.devices='0,1' (mapped through CUDA_VISIBLE_DEVICES) for thinker TP2.
+async_chunk: false
+stage_args:
+- stage_id: 0
+  stage_type: llm
+  runtime:
+    devices: 0,1
+  engine_args:
+    model_stage: thinker
+    max_num_seqs: 64
+    model_arch: Qwen3OmniMoeForConditionalGeneration
+    worker_type: ar
+    scheduler_cls: vllm_omni.core.sched.omni_ar_scheduler.OmniARScheduler
+    gpu_memory_utilization: 0.4
+    enforce_eager: false
+    trust_remote_code: true
+    engine_output_type: latent
+    distributed_executor_backend: mp
+    enable_prefix_caching: false
+    max_num_batched_tokens: 32768
+    hf_config_name: thinker_config
+    tensor_parallel_size: 2
+  final_output: true
+  final_output_type: text
+  is_comprehension: true
+  default_sampling_params:
+    temperature: 0.4
+    top_p: 0.9
+    top_k: 1
+    max_tokens: 2048
+    seed: 42
+    detokenize: true
+    repetition_penalty: 1.05

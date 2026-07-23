@@ -1,0 +1,45 @@
+# Byte-compiled / packaging
+__pycache__/
+*.py[cod]
+*.so
+build/
+dist/
+.eggs/
+*.egg-info/
+
+*.json
+*.log
+
+# Third-party sources cloned by install.sh (root only; the vendored
+# flashrt/third_party/ package is tracked)
+/third_party/
+
+# Model weights downloaded by `python -m flashrt.weights` (no trailing
+# slash so a symlinked checkpoints dir is ignored too)
+/checkpoints
+
+# Local caches and outputs
+torch_cache_dir/
+outputs/
+.cache/
+
+# Credentials
+.env
+
+# Coding-agent workspaces
+.claude/
+.codex/
+.cursor/
+.agents/
+
+# Tool caches / local envs
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
